@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Planner Pro 🌎</title>
+    <!-- ✅ CORRECCIÓN #1: Ruta correcta del CSS -->
+    <link rel="stylesheet" href="Css/styles.css">
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader" class="loader hidden">
+    <div class="spinner"></div>
+    <p>Cargando información...</p>
+</div>
+
+<!-- NAVBAR -->
+<header>
+    <nav class="navbar">
+        <div class="logo">🌎 Travel Planner Pro</div>
+        <div class="nav-buttons">
+            <button id="themeBtn">🌙 Modo oscuro</button>
+             <button id="logoutBtn">🚪 Cerrar sesión</button>
+        </div>
+    </nav>
+</header>
+
+<!-- REGISTRO USUARIO -->
+<section class="container" id="registerSection">
+    <h2>👤 Registro del viajero</h2>
+    <form id="userForm">
+        <input type="text"  id="userName"    placeholder="Nombre completo"    required>
+        <input type="email" id="userEmail"   placeholder="Correo electrónico" required>
+        <input type="text"  id="userCountry" placeholder="País de residencia" required>
+        <button type="submit">Guardar registro</button>
+    </form>
+</section>
+
+<!-- BIENVENIDA -->
+<section class="container">
+    <h2 id="welcomeMessage"></h2>
+</section>
+
+<!-- DASHBOARD -->
+<section class="container">
+    <h2>📊 Dashboard</h2>
+    <div class="dashboard-cards">
+        <div class="card">
+            <h3>Usuario</h3>
+            <p id="dashboardUser">-</p>
+        </div>
+        <div class="card">
+            <h3>Países consultados</h3>
+            <p id="countriesCount">0</p>
+        </div>
+        <div class="card">
+            <h3>Destinos favoritos</h3>
+            <p id="favoritesCount">0</p>
+        </div>
+        <div class="card">
+            <h3>Atracciones favoritas</h3>
+            <p id="placesCount">0</p>
+        </div>
+    </div>
+</section>
+
+<!-- BUSCADOR -->
+<section class="container">
+    <h2>🔎 Buscar destino</h2>
+    <div class="search-area">
+        <input type="text" id="countryInput" placeholder="Ejemplo: Colombia, Japón, Francia...">
+        <button id="searchBtn">Buscar</button>
+    </div>
+    <!-- ✅ CORRECCIÓN #2: Lista de países disponibles visible al usuario -->
+    <p class="hint">Países disponibles: Colombia, Francia, Japón, Canadá, Brasil, España, Italia</p>
+</section>
+
+<!-- INFORMACION PAIS -->
+<section class="container">
+    <h2>🌎 Información del país</h2>
+    <div id="countryContainer" class="cards-container"></div>
+</section>
+
+<!-- CLIMA -->
+<section class="container">
+    <h2>☁️ Clima actual</h2>
+    <div id="weatherContainer" class="cards-container"></div>
+</section>
+
+<!-- MONEDA -->
+<section class="container">
+    <h2>💰 Conversión de moneda</h2>
+    <div class="currency-box">
+        <input type="number" id="moneyAmount" placeholder="Cantidad" min="0">
+        <select id="moneyFrom">
+            <option value="USD">USD - Dólar</option>
+            <option value="COP">COP - Peso colombiano</option>
+            <option value="EUR">EUR - Euro</option>
+            <option value="GBP">GBP - Libra esterlina</option>
+        </select>
+        <!-- ✅ CORRECCIÓN #3: moneyTo tiene opciones por defecto, no vacío -->
+        <select id="moneyTo">
+            <option value="USD">USD - Dólar</option>
+            <option value="COP">COP - Peso colombiano</option>
+            <option value="EUR">EUR - Euro</option>
+            <option value="GBP">GBP - Libra esterlina</option>
+        </select>
+        <button id="convertBtn">Convertir</button>
+        <h3 id="currencyResult">Resultado: —</h3>
+    </div>
+</section>
+
+<!-- ATRACCIONES TURISTICAS -->
+<section class="container">
+    <h2>📍 Atracciones turísticas</h2>
+    <div id="tourismContainer" class="cards-container"></div>
+</section>
+
+<!-- FAVORITOS -->
+<section class="container">
+    <h2>⭐ Mis favoritos</h2>
+    <div id="favoritesContainer" class="cards-container"></div>
+</section>
+
+<!-- HISTORIAL -->
+<section class="container">
+    <h2>🕒 Historial de consultas</h2>
+    <ul id="historyContainer"></ul>
+</section>
+
+<footer>
+    <p>Travel Planner Pro © 2026</p>
+</footer>
+
+<!-- ✅ CORRECCIÓN #4: Rutas JS correctas (era Css/Css/js/ → correcto: Css/js/) -->
+<script src="Css/js/storage.js"></script>
+<script src="Css/js/countries.js"></script>
+<script src="Css/js/tourism.js"></script>
+<script src="Css/js/weather.js"></script>
+<script src="Css/js/currency.js"></script>
+<script src="Css/js/app.js"></script>
+</body>
+</html>
